@@ -8,10 +8,10 @@ export const CONFIG = {
   slogan: "Very Much Bullish.",
 
   // A coin contract címe (mint, "CA") a pump.fun-ról. Üresen: "hamarosan indul".
-  mint: "",
+  mint: "Enm2DZtvo8JvKhA3bQE3UNvHTpdyWEZtBG3hT37dpump",
 
   // Az ajándéktárca publikus címe, ebből fizeti Bence a nyereményeket.
-  prizeWallet: "",
+  prizeWallet: "9Hz6gXtDkxfZsjfMypqibbCgZchFU33CYKnWUiFG2Vgo",
 
   // Opcionális Solana RPC URL (pl. egy ingyenes Helius kulccsal), az élő
   // nyereményalap-egyenleghez. Üresen az oldal nem kérdez le semmit a láncról.
