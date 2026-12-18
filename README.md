@@ -70,9 +70,23 @@ Mivel a seed phrase-t más is látta, érdemes mindent átköltöztetni egy csak
 
 Seed phrase és privát kulcs soha ne kerüljön ebbe a repóba, chatbe, képernyőképre vagy bármilyen weboldalra.
 
-## GitHub Pages
+## Domain és GitHub Pages
 
-Az oldal a `main` ág gyökeréből fut. Repó-átruházás után a címe: `https://<github-neved>.github.io/official-vmb-coin/`. Ellenőrizni a **Settings**, **Pages** alatt tudod.
+Az oldal a **https://officialvmb.com** címen fut, GitHub Pages-ről, a `main` ág gyökeréből. A domain a repóban lévő `CNAME` fájlból tudja, hova tartozik. Ellenőrizni a **Settings**, **Pages** alatt tudod.
+
+A domain a GoDaddy-nél van regisztrálva, ezek a DNS rekordjai:
+
+| Típus | Név | Érték |
+| --- | --- | --- |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | `<github-neved>.github.io` |
+
+Repó-átruházás után a `www` CNAME értékét írd át a saját `<github-neved>.github.io` címedre, az `A` rekordok maradnak. Ha a Pages beállításainál az egyedi domain kiürülne, írd vissza: `officialvmb.com`, és pipáld be az **Enforce HTTPS** opciót.
+
+A domain egy évre van kifizetve. A GoDaddy-ben állítsd be magadnak, hogy megújítod-e (auto-renew).
 
 ## Fair play
 
