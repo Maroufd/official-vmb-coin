@@ -496,7 +496,11 @@ async function spinDaily() {
   const address = normalizeAddress($("addr").value);
   if (!isValidSolanaAddress(address)) {
     $("result").hidden = true;
-    addrError("Ez nem Solana cím. Phantomban: Receive, Solana, a cím másolása, és illeszd be ide.");
+    addrError(
+      /^0x/i.test(address)
+        ? "Ez Ethereum cím. A Solana címed kell: a tárcádban Receive, Solana, és azt másold be."
+        : "Ez nem Solana cím. A tárcádban (Solflare, Phantom): Receive, a Solana cím másolása, és illeszd be ide."
+    );
     return;
   }
   addrError("");
@@ -530,7 +534,7 @@ async function spinDaily() {
   showResult({
     kicker: kind === "jackpot" ? "JACKPOT!" : "Nyertél!",
     amount: vmb(r.segment.amount),
-    note: `Másold ki a kérést, és küldd el Bencének. Ő fizeti ki a saját készletéből, Phantomban.${again}`,
+    note: `Másold ki a kérést, és küldd el Bencének. Ő fizeti ki a saját készletéből.${again}`,
     kind,
     claim: claimText(r),
   });
