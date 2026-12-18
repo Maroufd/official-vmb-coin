@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Official VMB Coin | Napi pörgetés</title>
+  <meta name="description" content="Official VMB Coin ($VMB). Very Much Bullish. Naponta egy ingyenes pörgetés, VMB nyereményekkel.">
+  <meta property="og:title" content="Official VMB Coin">
+  <meta property="og:description" content="Very Much Bullish. Naponta egy ingyenes pörgetés, VMB nyereményekkel.">
+  <meta property="og:image" content="assets/banner.png">
+  <meta name="theme-color" content="#04120d">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;800&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="assets/logo-256.png" alt="" width="34" height="34">
+      <span class="brand-name" data-cfg="coinName">Official VMB Coin</span>
+      <span class="chip">$<span data-cfg="ticker">VMB</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#kerek">Kerék</a>
+      <a href="#eselyek">Esélyek</a>
+      <a href="#ellenorzes">Bence pult</a>
+    </nav>
+    <button class="sound-btn" id="soundToggle" type="button" aria-pressed="true">Hang: be</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-logo" src="assets/logo.png" alt="Official VMB Coin érme" width="240" height="240">
+      <div class="hero-text">
+        <p class="eyebrow">Solana memecoin, pump.fun</p>
+        <h1 data-cfg="coinName">Official VMB Coin</h1>
+        <p class="slogan" data-cfg="slogan">Very Much Bullish.</p>
+        <div class="ca" id="caBox"></div>
+        <p class="pool" id="poolBox" hidden>Nyereményalap most: <strong id="poolAmount"></strong></p>
+      </div>
+    </section>
+
+    <section class="gift card">
+      <h2 id="giftTitle"></h2>
+      <p id="giftMessage"></p>
+      <p class="sig" id="giftFrom"></p>
+    </section>
+
+    <section class="game" id="kerek">
+      <div class="wheel-col">
+        <div class="wheel-wrap" id="wheelWrap">
+          <div class="pointer" id="pointer" aria-hidden="true"></div>
+          <canvas id="wheel" role="img" aria-label="Szerencsekerék a VMB nyereményekkel"></canvas>
+        </div>
+      </div>
+
+      <div class="panel card">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tabDaily" aria-selected="true" aria-controls="dailyPane">Napi pörgetés</button>
+          <button type="button" role="tab" id="tabPractice" aria-selected="false" aria-controls="practicePane">Gyakorló kör</button>
+        </div>
+
+        <div id="dailyPane" role="tabpanel">
+          <label class="field-label" for="addr">A Solana címed</label>
+          <input class="field" id="addr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Phantom: Receive, Solana, másolás">
+          <p class="hint" id="addrHint">Másold be, ne gépeld. Címenként naponta egy pörgetés, és ugyanaz a cím ugyanazon a napon mindig ugyanazt kapja, úgyhogy a frissítés nem segít.</p>
+          <button type="button" class="spin-btn" id="spinDaily">Pörgetek!</button>
+        </div>
+
+        <div id="practicePane" role="tabpanel" hidden>
+          <p class="hint">Nyeremény nélküli kör, csak a hangulat kedvéért. Akárhányszor jöhet.</p>
+          <button type="button" class="spin-btn alt" id="spinPractice">Gyakorló pörgetés</button>
+        </div>
+
+        <div class="result" id="result" aria-live="polite" hidden>
+          <p class="result-kicker" id="resultKicker"></p>
+          <p class="result-amount" id="resultAmount"></p>
+          <p class="result-note" id="resultNote"></p>
+          <div class="claim" id="claimBox" hidden>
+            <label class="field-label" for="claimText">Kifizetési kérés, küldd el Bencének:</label>
+            <textarea class="field claim-text" id="claimText" rows="6" readonly></textarea>
+            <button type="button" class="ghost-btn" id="copyClaim">Kérés másolása</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="odds card" id="eselyek">
+      <h2>Esélyek</h2>
+      <table class="odds-table">
+        <thead>
+          <tr><th scope="col">Nyeremény</th><th scope="col">Esély</th><th scope="col">Szelet a keréken</th></tr>
+        </thead>
+        <tbody id="oddsBody"></tbody>
+      </table>
+      <p class="ev">Várható nyeremény pörgetésenként: <strong id="evAmount"></strong></p>
+      <details class="how">
+        <summary>Hogyan sorsol a kerék?</summary>
+        <p>Nincs rejtett gép és nincs szerver. Az eredmény a címedből és a mai napból jön ki:
+          <code>SHA-256("OFFICIAL-VMB|v1|" + cím + "|" + nap)</code>, ahol a nap budapesti idő szerint értendő.
+          A hash első 6 bájtja egy 0 és 1 közötti szám, ez dönti el, melyik szeletre esik a mutató.
+          Minden szelet pontosan akkora a keréken, mint az esélye.</p>
+        <p>Ezért ugyanaz a cím ugyanazon a napon mindig ugyanazt kapja, és bárki újra tudja számolni.
+          Bence is így ellenőrzi a kéréseket a Bence pultban.</p>
+      </details>
+    </section>
+
+    <section class="desk card" id="ellenorzes">
+      <h2>Bence pult</h2>
+      <p>Kifizetés előtt itt ellenőrizd a kérést: a cím és a nap alapján a kerék újraszámolja, mi jár.</p>
+      <div class="desk-form">
+        <label class="desk-field">
+          <span class="field-label">Cím</span>
+          <input class="field" id="vAddr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="A kérésben szereplő cím">
+        </label>
+        <label class="desk-field desk-day">
+          <span class="field-label">Nap</span>
+          <input class="field" id="vDay" type="date">
+        </label>
+        <button type="button" class="ghost-btn" id="verifyBtn">Ellenőrzés</button>
+      </div>
+      <div class="verify-out" id="verifyOut" aria-live="polite" hidden></div>
+      <ol class="howto">
+        <li>Egyezik az összeg és az ellenőrző kód a kérésben?</li>
+        <li>Ezt a címet erre a napra még nem fizetted ki?</li>
+        <li>Phantom: Send, VMB, beilleszted a címet és az összeget, jóváhagyod.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Ajándék Bencének. Ingyenes játék: nincs befizetés és nincs vásárlás, a nyereményt Bence a saját készletéből adja.</p>
+    <p>A $VMB egy vicc-coin. Nincs mögötte ígéret, ütemterv vagy hozam.</p>
+  </footer>
+
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff3b0"/>
+    <stop offset="0.3" stop-color="#f2c94c"/>
+    <stop offset="0.58" stop-color="#b8862b"/>
+    <stop offset="0.82" stop-color="#f6d365"/>
+    <stop offset="1" stop-color="#9c6b1c"/>
+  </linearGradient>
+  <linearGradient id="gold2" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbe08a"/>
+    <stop offset="0.45" stop-color="#d9a73a"/>
+    <stop offset="1" stop-color="#f7dc7a"/>
+  </linearGradient>
+  <linearGradient id="goldText" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff6c4"/>
+    <stop offset="0.5" stop-color="#f2c94c"/>
+    <stop offset="1" stop-color="#c88f22"/>
+  </linearGradient>
+  <radialGradient id="face" cx="0.5" cy="0.4" r="0.65">
+    <stop offset="0" stop-color="#1a6b4e"/>
+    <stop offset="0.6" stop-color="#0b3426"/>
+    <stop offset="1" stop-color="#041510"/>
+  </radialGradient>
+  <radialGradient id="bg" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="0" stop-color="#0e4a35"/>
+    <stop offset="1" stop-color="#020d09"/>
+  </radialGradient></defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<g fill="#f2c94c" opacity="0.06"><path d="M512 512 L1272 512 L1265.498094644096 611.1999060872392 Z"/><path d="M512 512 L1246.103627979692 708.7024742779158 L1214.148444708578 802.8394085974683 Z"/><path d="M512 512 L1170.1793068761735 892 L1114.9485386213387 974.6586860466276 Z"/><path d="M512 512 L1049.4011537017761 1049.401153701776 L974.6586860466277 1114.9485386213387 Z"/><path d="M512 512 L892 1170.1793068761733 L802.8394085974683 1214.148444708578 Z"/><path d="M512 512 L708.7024742779158 1246.103627979692 L611.1999060872391 1265.498094644096 Z"/><path d="M512 512 L512 1272 L412.80009391276076 1265.498094644096 Z"/><path d="M512 512 L315.2975257220842 1246.103627979692 L221.16059140253168 1214.148444708578 Z"/><path d="M512 512 L132.00000000000017 1170.1793068761735 L49.34131395337255 1114.948538621339 Z"/><path d="M512 512 L-25.401153701776025 1049.4011537017761 L-90.94853862133868 974.6586860466278 Z"/><path d="M512 512 L-146.17930687617343 892 L-190.14844470857793 802.8394085974683 Z"/><path d="M512 512 L-222.10362797969185 708.7024742779159 L-241.4980946440959 611.1999060872395 Z"/><path d="M512 512 L-248 512.0000000000001 L-241.498094644096 412.800093912761 Z"/><path d="M512 512 L-222.10362797969196 315.2975257220845 L-190.14844470857804 221.1605914025322 Z"/><path d="M512 512 L-146.1793068761733 131.99999999999994 L-90.94853862133868 49.34131395337232 Z"/><path d="M512 512 L-25.401153701776252 -25.401153701776025 L49.34131395337215 -90.94853862133857 Z"/><path d="M512 512 L131.99999999999966 -146.1793068761732 L221.16059140253134 -190.1484447085777 Z"/><path d="M512 512 L315.2975257220843 -222.10362797969196 L412.80009391276076 -241.4980946440959 Z"/><path d="M512 512 L511.9999999999999 -248 L611.199906087239 -241.498094644096 Z"/><path d="M512 512 L708.7024742779154 -222.10362797969196 L802.8394085974678 -190.14844470857804 Z"/><path d="M512 512 L892 -146.1793068761733 L974.6586860466276 -90.94853862133868 Z"/><path d="M512 512 L1049.401153701776 -25.401153701776252 L1114.9485386213387 49.34131395337215 Z"/><path d="M512 512 L1170.179306876173 131.99999999999966 L1214.1484447085777 221.16059140253128 Z"/><path d="M512 512 L1246.103627979692 315.2975257220843 L1265.498094644096 412.8000939127607 Z"/></g>
+<g transform="translate(512 512) scale(0.9) translate(-512 -512)">
+  <circle cx="512" cy="512" r="456" fill="#3b2606" opacity="0.55" transform="translate(0 14)"/>
+  <circle cx="512" cy="512" r="452" fill="url(#gold)"/>
+  <circle cx="512" cy="512" r="441" fill="none" stroke="#7a5312" stroke-width="20" stroke-dasharray="9 8" opacity="0.6"/>
+  <circle cx="512" cy="512" r="424" fill="url(#gold2)"/>
+  <circle cx="512" cy="512" r="394" fill="#6b470e"/>
+  <circle cx="512" cy="512" r="386" fill="url(#face)"/>
+  <g stroke="#f2c94c" stroke-width="5" opacity="0.08"><line x1="512" y1="512" x2="896" y2="512"/><line x1="512" y1="512" x2="866.7697404843341" y2="658.9504380281944"/><line x1="512" y1="512" x2="783.5290039756343" y2="783.5290039756342"/><line x1="512" y1="512" x2="658.9504380281945" y2="866.7697404843341"/><line x1="512" y1="512" x2="512" y2="896"/><line x1="512" y1="512" x2="365.04956197180553" y2="866.7697404843341"/><line x1="512" y1="512" x2="240.47099602436577" y2="783.5290039756343"/><line x1="512" y1="512" x2="157.23025951566592" y2="658.9504380281945"/><line x1="512" y1="512" x2="128" y2="512"/><line x1="512" y1="512" x2="157.23025951566586" y2="365.0495619718056"/><line x1="512" y1="512" x2="240.47099602436572" y2="240.47099602436577"/><line x1="512" y1="512" x2="365.0495619718053" y2="157.23025951566598"/><line x1="512" y1="512" x2="511.99999999999994" y2="128"/><line x1="512" y1="512" x2="658.9504380281945" y2="157.23025951566592"/><line x1="512" y1="512" x2="783.5290039756342" y2="240.47099602436572"/><line x1="512" y1="512" x2="866.7697404843341" y2="365.0495619718053"/></g>
+  <g fill="#f6d365"><circle cx="872" cy="512" r="7" opacity="0.95"/><circle cx="862.9740483854565" cy="592.1075362242732" r="7" opacity="0.45"/><circle cx="836.3487924448709" cy="668.1981460823209" r="7" opacity="0.95"/><circle cx="793.4593336884907" cy="736.4563286691441" r="7" opacity="0.45"/><circle cx="668.1981460823209" cy="836.3487924448709" r="7" opacity="0.45"/><circle cx="592.1075362242732" cy="862.9740483854565" r="7" opacity="0.95"/><circle cx="512" cy="872" r="7" opacity="0.45"/><circle cx="431.8924637757268" cy="862.9740483854565" r="7" opacity="0.95"/><circle cx="355.80185391767907" cy="836.3487924448709" r="7" opacity="0.45"/><circle cx="230.5406663115093" cy="736.4563286691441" r="7" opacity="0.45"/><circle cx="187.65120755512913" cy="668.1981460823209" r="7" opacity="0.95"/><circle cx="161.0259516145435" cy="592.1075362242732" r="7" opacity="0.45"/><circle cx="152" cy="512" r="7" opacity="0.95"/><circle cx="161.0259516145435" cy="431.89246377572687" r="7" opacity="0.45"/><circle cx="187.65120755512913" cy="355.8018539176791" r="7" opacity="0.95"/><circle cx="230.54066631150914" cy="287.5436713308561" r="7" opacity="0.45"/><circle cx="287.5436713308559" cy="230.5406663115093" r="7" opacity="0.95"/><circle cx="355.801853917679" cy="187.65120755512913" r="7" opacity="0.45"/><circle cx="431.89246377572675" cy="161.0259516145435" r="7" opacity="0.95"/><circle cx="511.99999999999994" cy="152" r="7" opacity="0.45"/><circle cx="592.1075362242731" cy="161.0259516145435" r="7" opacity="0.95"/><circle cx="668.1981460823208" cy="187.65120755512908" r="7" opacity="0.45"/><circle cx="736.456328669144" cy="230.54066631150926" r="7" opacity="0.95"/><circle cx="793.4593336884907" cy="287.5436713308559" r="7" opacity="0.45"/><circle cx="836.3487924448709" cy="355.80185391767895" r="7" opacity="0.95"/><circle cx="862.9740483854564" cy="431.8924637757267" r="7" opacity="0.45"/></g>
+  <text x="512" y="318" text-anchor="middle" font-family="Futura, 'Avenir Next Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="58" letter-spacing="18" fill="#f2c94c">OFFICIAL</text>
+  <text x="512" y="612" text-anchor="middle" font-family="Futura, 'Avenir Next Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-stretch="condensed" font-size="300" fill="#010805" opacity="0.55">VMB</text>
+  <text x="512" y="600" text-anchor="middle" font-family="Futura, 'Avenir Next Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-stretch="condensed" font-size="300" fill="url(#goldText)" stroke="#3b2606" stroke-width="5">VMB</text>
+  <polyline points="352,744 430,700 486,726 572,660 632,680 690,630" fill="none" stroke="#7dffb4" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M664 614 L716 608 L704 660 Z" fill="#7dffb4"/>
+  <text x="512" y="800" text-anchor="middle" font-family="Futura, 'Avenir Next Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="31" letter-spacing="5" fill="#f2c94c" opacity="0.9">VERY MUCH BULLISH</text></g>
+</svg>
