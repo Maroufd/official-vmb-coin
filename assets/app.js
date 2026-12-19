@@ -10,6 +10,7 @@ import {
   totalWeight,
 } from "./draw.js";
 import { tierStyles } from "./theme.js";
+import { qrMatrix, qrSvgPath } from "./qr.js";
 
 const $ = (id) => document.getElementById(id);
 const fmt = new Intl.NumberFormat("hu-HU");
@@ -51,8 +52,10 @@ function renderContract() {
   const copy = document.createElement("button");
   copy.type = "button";
   copy.className = "ghost-btn";
-  copy.textContent = "Másolás";
+  copy.textContent = "CA másolása";
   copy.addEventListener("click", () => copyText(CONFIG.mint, copy, "Másolva"));
+  code.classList.add("copyable");
+  code.addEventListener("click", () => copyText(CONFIG.mint, copy, "Másolva"));
   const pump = link(`https://pump.fun/coin/${CONFIG.mint}`, "pump.fun");
   const scan = link(`https://solscan.io/token/${CONFIG.mint}`, "Solscan");
   box.append(label, code, copy, pump, scan);
@@ -86,9 +89,107 @@ async function loadPool() {
     const sum = accounts.reduce((s, a) => s + (a.account.data.parsed.info.tokenAmount.uiAmount || 0), 0);
     $("poolAmount").textContent = vmb(Math.floor(sum));
     $("poolBox").hidden = false;
+    $("vaultAmount").textContent = vmb(Math.floor(sum));
+    const { expected } = oddsTable(segments);
+    if (expected > 0) {
+      $("vaultSpins").textContent = `(nagyjából ${fmt.format(Math.floor(sum / expected))} pörgetésre elég)`;
+    }
+    $("vaultPool").hidden = false;
   } catch {
     // Az élő egyenleg csak extra: ha nem elérhető, egyszerűen nem jelenik meg.
   }
+}
+
+/* ---------- Élő árfolyam (DexScreener) ---------- */
+
+const usd = (n, digits) =>
+  `${Number(n).toLocaleString("hu-HU", digits)} USD`;
+
+async function loadMarket() {
+  if (!CONFIG.mint) return;
+  try {
+    const res = await fetch(`https://api.dexscreener.com/tokens/v1/solana/${CONFIG.mint}`);
+    if (!res.ok) return;
+    const pairs = await res.json();
+    if (!Array.isArray(pairs) || pairs.length === 0) return;
+    // Több pool esetén a legnagyobb likviditású számít.
+    const pair = pairs.reduce((best, p) => ((p.liquidity?.usd || 0) > (best.liquidity?.usd || 0) ? p : best));
+    const price = Number(pair.priceUsd);
+    if (!Number.isFinite(price) || price <= 0) return;
+
+    $("statPrice").textContent = usd(price, { maximumSignificantDigits: 4 });
+    const cap = pair.marketCap ?? pair.fdv;
+    $("statCap").textContent = cap != null ? usd(cap, { maximumFractionDigits: 0 }) : "nincs adat";
+    const volume = pair.volume?.h24;
+    $("statVolume").textContent = volume != null ? usd(volume, { maximumFractionDigits: 0 }) : "nincs adat";
+    const change = pair.priceChange?.h24;
+    const changeEl = $("statChange");
+    changeEl.classList.remove("up", "down");
+    if (change != null) {
+      const sign = change > 0 ? "+" : "";
+      changeEl.textContent = `${sign}${Number(change).toLocaleString("hu-HU", { maximumFractionDigits: 2 })}%`;
+      if (change > 0) changeEl.classList.add("up");
+      if (change < 0) changeEl.classList.add("down");
+    } else {
+      changeEl.textContent = "nincs adat";
+    }
+    if (/^https:\/\/dexscreener\.com\//.test(pair.url || "")) $("statSource").href = pair.url;
+    $("statTime").textContent = new Date().toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" });
+    $("piac").hidden = false;
+  } catch {
+    // Ha az árfolyam nem elérhető, a blokk rejtve marad, vagy a legutóbbi adat látszik.
+  }
+}
+
+/* ---------- Útmutató és nyereménytárca ---------- */
+
+function renderGuide() {
+  if (!CONFIG.mint) return;
+  $("guidePump").href = `https://pump.fun/coin/${CONFIG.mint}`;
+  $("guideCa").textContent = CONFIG.mint;
+  $("guideCopy").addEventListener("click", (e) => copyText(CONFIG.mint, e.currentTarget));
+  renderQr(`https://pump.fun/coin/${CONFIG.mint}`);
+  $("utmutato").hidden = false;
+}
+
+function qrSvg(url) {
+  const NS = "http://www.w3.org/2000/svg";
+  const { d, size } = qrSvgPath(qrMatrix(url));
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `QR-kód: ${url}`);
+  svg.setAttribute("shape-rendering", "crispEdges");
+  const bg = document.createElementNS(NS, "rect");
+  bg.setAttribute("width", size);
+  bg.setAttribute("height", size);
+  bg.setAttribute("fill", "#ffffff");
+  const path = document.createElementNS(NS, "path");
+  path.setAttribute("d", d);
+  path.setAttribute("fill", "#000000");
+  svg.append(bg, path);
+  return svg;
+}
+
+function renderQr(url) {
+  const dialog = $("qrDialog");
+  $("qrSmall").replaceChildren(qrSvg(url));
+  $("qrBig").replaceChildren(qrSvg(url));
+  $("qrUrl").textContent = url.replace(/^https:\/\//, "");
+  const open = () => dialog.showModal();
+  $("qrOpen").addEventListener("click", open);
+  $("qrShow").addEventListener("click", open);
+  $("qrClose").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
+  if (new URLSearchParams(location.search).has("qr")) open();
+}
+
+function renderVault() {
+  if (!CONFIG.prizeWallet) return;
+  $("vaultAddr").textContent = CONFIG.prizeWallet;
+  $("vaultScan").href = `https://solscan.io/account/${CONFIG.prizeWallet}`;
+  $("vaultCopy").addEventListener("click", (e) => copyText(CONFIG.prizeWallet, e.currentTarget));
+  $("nyeremenytarca").hidden = false;
 }
 
 /* ---------- Esélytábla ---------- */
@@ -634,7 +735,11 @@ function selectTab(daily) {
 function init() {
   renderContract();
   renderOdds();
+  renderGuide();
+  renderVault();
   loadPool();
+  loadMarket();
+  setInterval(() => !document.hidden && loadMarket(), 60000);
   updateSoundButton();
 
   const hint = $("addrHint");

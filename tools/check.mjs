@@ -13,6 +13,8 @@ import {
   oddsTable,
 } from "../assets/draw.js";
 
+import { qrMatrix } from "../assets/qr.js";
+
 const segments = CONFIG.segments;
 let failures = 0;
 const test = async (name, fn) => {
@@ -75,6 +77,22 @@ await test("determinisztikus: ugyanaz a cím és nap ugyanazt adja", async () =>
 await test("pickSegment határok", () => {
   assert.equal(pickSegment(segments, 0), 0);
   assert.equal(pickSegment(segments, 0.999999999), segments.length - 1);
+});
+
+await test("QR-kód: méret, keresőminták és stabil kimenet", () => {
+  const url = `https://pump.fun/coin/${CONFIG.mint || "x".repeat(44)}`;
+  const m = qrMatrix(url);
+  assert.equal(m.length, 37);
+  assert.ok(m.every((row) => row.length === m.length));
+  for (const [x, y] of [[0, 0], [30, 0], [0, 30]]) {
+    for (let i = 0; i < 7; i++) {
+      assert.ok(m[y][x + i] && m[y + 6][x + i] && m[y + i][x] && m[y + i][x + 6]);
+    }
+    assert.ok(m[y + 3][x + 3] && !m[y + 1][x + 1]);
+  }
+  assert.deepEqual(qrMatrix(url), m);
+  assert.equal(qrMatrix("a").length, 21);
+  assert.throws(() => qrMatrix("x".repeat(400)));
 });
 
 const N = 100000;

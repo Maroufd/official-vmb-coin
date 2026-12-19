@@ -28,6 +28,8 @@
     </a>
     <nav class="nav">
       <a href="#kerek">Kerék</a>
+      <a href="#piac">Árfolyam</a>
+      <a href="#utmutato">Útmutató</a>
       <a href="#eselyek">Esélyek</a>
       <a href="#ellenorzes">Bence pult</a>
     </nav>
@@ -91,6 +93,49 @@
       </div>
     </section>
 
+    <section class="market card" id="piac" hidden>
+      <h2>Élő árfolyam</h2>
+      <dl class="stats">
+        <div class="stat"><dt>Ár</dt><dd id="statPrice"></dd></div>
+        <div class="stat"><dt>Piaci érték</dt><dd id="statCap"></dd></div>
+        <div class="stat"><dt>24 órás forgalom</dt><dd id="statVolume"></dd></div>
+        <div class="stat"><dt>24 órás változás</dt><dd id="statChange"></dd></div>
+      </dl>
+      <p class="fine">Forrás: <a id="statSource" target="_blank" rel="noopener">DexScreener</a>, frissítve <span id="statTime"></span>. Percenként frissül. Tájékoztató adat, nem befektetési tanács.</p>
+    </section>
+
+    <section class="guide card" id="utmutato" hidden>
+      <h2>Hogyan szerezhetsz <span data-cfg="ticker">VMB</span>-t?</h2>
+      <p>A legegyszerűbb út ingyenes: pörgess naponta a keréken. Ha vásárolnál is, így megy:</p>
+      <div class="qr-box">
+        <button type="button" class="qr-btn" id="qrOpen" aria-label="QR-kód kinagyítása">
+          <span class="qr" id="qrSmall"></span>
+        </button>
+        <div>
+          <p class="qr-title">Olvasd be a telefonoddal</p>
+          <p class="fine">A kód a coin pump.fun oldalára visz. Kattints rá, ha kivetítenéd.</p>
+          <button type="button" class="ghost-btn small" id="qrShow">QR kivetítése</button>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><strong>Tárca.</strong> Telepíts egy Solana tárcát (<a href="https://solflare.com" target="_blank" rel="noopener">Solflare</a> vagy <a href="https://phantom.com" target="_blank" rel="noopener">Phantom</a>). A recovery phrase-t írd le papírra, és soha senkinek ne add meg.</li>
+        <li><strong>SOL.</strong> Tölts a tárcába egy kevés SOL-t, ebből megy a vásárlás és a hálózati díj.</li>
+        <li><strong>A coin oldala.</strong> Nyisd meg a <a id="guidePump" target="_blank" rel="noopener">pump.fun oldalát</a>, és csatlakoztasd a tárcádat. Ellenőrizd, hogy a contract cím pontosan ez:
+          <span class="ca-full"><code id="guideCa"></code> <button type="button" class="ghost-btn small" id="guideCopy">CA másolása</button></span>
+        </li>
+        <li><strong>Vásárlás.</strong> Add meg, mennyi SOL-ért vennél, és hagyd jóvá a tárcádban.</li>
+      </ol>
+      <p class="warn">A $VMB vicc-coin: az ára bármikor nullára eshet. Csak annyit tegyél bele, amennyit a poén megér, és amit gond nélkül elengedsz. A kerékhez nem kell vásárolni.</p>
+    </section>
+
+    <section class="vault card" id="nyeremenytarca" hidden>
+      <h2>Nyereménytárca</h2>
+      <p>Minden nyeremény ebből a nyilvános tárcából megy ki. Az egyenlegét és az összes kifizetést bárki megnézheti a láncon.</p>
+      <p class="ca-full"><code id="vaultAddr"></code> <button type="button" class="ghost-btn small" id="vaultCopy">Cím másolása</button></p>
+      <p class="vault-links"><a id="vaultScan" target="_blank" rel="noopener">Egyenleg és kifizetések a Solscanen</a></p>
+      <p class="pool" id="vaultPool" hidden>Egyenleg most: <strong id="vaultAmount"></strong> <span id="vaultSpins"></span></p>
+    </section>
+
     <section class="odds card" id="eselyek">
       <h2>Esélyek</h2>
       <table class="odds-table">
@@ -138,6 +183,14 @@
     <p>Ajándék Bencének. Ingyenes játék: nincs befizetés és nincs vásárlás, a nyereményt Bence a saját készletéből adja.</p>
     <p>A $VMB egy vicc-coin. Nincs mögötte ígéret, ütemterv vagy hozam.</p>
   </footer>
+
+  <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrDialogTitle">
+    <h2 id="qrDialogTitle">$<span data-cfg="ticker">VMB</span> a pump.fun-on</h2>
+    <div class="qr qr-big" id="qrBig"></div>
+    <p class="qr-url" id="qrUrl"></p>
+    <p class="fine">Vicc-coin: az ára bármikor nullára eshet. A napi pörgetés ingyenes.</p>
+    <button type="button" class="ghost-btn" id="qrClose">Bezárás</button>
+  </dialog>
 
   <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 </body>
